@@ -1,0 +1,36 @@
+const teachers = [
+  { id: 1, name: 'Javoh', subject: 'Math', ustaligi: '5 years' },
+  { id: 2, name: 'Fayzulla', subject: 'Physics', ustaligi: '3 years' },
+  { id: 3, name: 'Muslim', subject: 'English', ustaligi: '4 years' },
+];
+
+export default async function TeacherDetail({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+
+  const teacher = teachers.find((t) => t.id === Number(id));
+
+  if (!teacher) {
+    return <div>Teacher topilmadi</div>;
+  }
+
+  return (
+    <div className="flex flex-col mt-10 items-center justify-center border w-100 ml-141 rounded-[20px]">
+      <div className="flex flex-col p-10 items-center justify-center w-100! h-50">
+        <h1 className="text-gray-400">Detail page</h1>
+        <h1 className="mb-4 text-5xl font-bold">{teacher.name}</h1>
+
+        <p>
+          <strong>Sohasi:</strong> {teacher.subject}
+        </p>
+
+        <p>
+          <strong>Tajribas:</strong> {teacher.ustaligi}
+        </p>
+      </div>
+    </div>
+  );
+}
